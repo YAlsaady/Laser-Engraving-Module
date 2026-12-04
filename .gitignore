@@ -1,3 +1,8 @@
+# Shared G-code jobs: only the two reference templates are published.
+gcode/shared/*
+!gcode/shared/hs.gc
+!gcode/shared/Templet.gc
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
