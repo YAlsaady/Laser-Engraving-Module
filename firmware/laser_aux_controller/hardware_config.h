@@ -1,0 +1,7 @@
+#pragma once
+
+#define LASER_HEIGHT_SERVO_PIN 13
+#define LASER_PUSH_SERVO_PIN 12
+#define LASER_FAN_OUTPUT_PIN 14
+#define LASER_HEIGHT_SERVO_INVERTED true
+#define LASER_FAN_ACTIVE_HIGH true
