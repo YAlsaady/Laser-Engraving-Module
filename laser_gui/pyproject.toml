@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laser-gui"
+version = "0.1.0"
+description = "Desktop OPC UA client for the Digital Factory laser module"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "laser-control>=0.1.0",
+    "laser-opcua-client>=0.1.0",
+    "Pillow>=10.0",
+]
+
+[project.scripts]
+laser-gui = "laser_gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+laser_gui = [
+    "azure.tcl",
+    "img/*",
+    "theme/*.png",
+    "theme/*.tcl",
+    "theme/dark/*.png",
+    "theme/light/*.png",
+]
+
