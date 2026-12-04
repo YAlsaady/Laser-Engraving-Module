@@ -1,0 +1,33 @@
+[project]
+name = "laser-auxiliary-control"
+version = "0.1.0"
+description = "USB serial control for the laser module ESP32 auxiliaries"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Yaman Alsaady" }
+]
+dependencies = [
+    "pyserial>=3.5"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5"
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
