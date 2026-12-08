@@ -65,7 +65,7 @@ of this module; it belongs to the Order Execution System.
 | [`firmware/laser_aux_controller/`](firmware/laser_aux_controller/) | ESP32 Arduino firmware |
 | [`gcode/generation/`](gcode/generation/) | Card templates (`Templates/`) and character G-code (`Letters/`) |
 | [`gcode/shared/`](gcode/shared/) | Job directory read by `RunFile` / `ListOfFiles` |
-| [`systemd/`](systemd/) | systemd unit templates for the server and the GUI |
+| [`systemd/`](systemd/) | systemd units for the server and the GUI |
 
 ## Hardware
 
@@ -151,8 +151,7 @@ python laser_opcua_client/example.py
 
 ## Autostart
 
-[`systemd/`](systemd/) contains two unit templates for the computer of the
-module:
+[`systemd/`](systemd/) contains two units for the computer of the module:
 
 | Unit | Starts |
 | --- | --- |
@@ -161,21 +160,19 @@ module:
 
 Both read their configuration from `.env` in the module directory (one
 `NAME=value` per line, see [Configuration](#configuration)); the file is
-optional. The service user must be allowed to open the serial ports
+optional. The user `technikum` must be allowed to open the serial ports
 (`dialout`). The GUI needs a desktop session that is logged in automatically
 on display `:0`; if it is not up yet, the GUI is restarted every 5 s. It
-connects to `opc.tcp://localhost:4840/laser/`; adapt `ExecStart` if the
-server uses another endpoint.
+connects to `opc.tcp://localhost:4840/laser/`; adapt `ExecStart` if the server
+uses another endpoint.
 
-Run the commands from the module directory as the user that owns the virtual
-environment. They replace the placeholders in the templates and install them
-into `/etc/systemd/system/`:
+The units run as the user `technikum` and expect the module in
+`/home/technikum/src/Laser-Engraving-Module` with its virtual environment in
+`.venv`; adapt `User=` and the paths for another installation. Install them
+from the module directory:
 
 ```bash
-for unit in systemd/*.service; do
-    sed -e "s|@USER@|$USER|g" -e "s|@HOME@|$HOME|g" -e "s|@MODULE_DIR@|$PWD|g" "$unit" \
-        | sudo tee "/etc/systemd/system/$(basename "$unit")" > /dev/null
-done
+sudo cp systemd/*.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now laser-opcua-server.service laser-gui.service
 ```
