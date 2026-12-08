@@ -1,0 +1,23 @@
+# Template: install with the commands in the module README ("Autostart"),
+# which replace @USER@ and @MODULE_DIR@.
+[Unit]
+Description=Digital Factory Laser Engraving Module OPC UA server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=@USER@
+SupplementaryGroups=dialout
+WorkingDirectory=@MODULE_DIR@
+EnvironmentFile=-@MODULE_DIR@/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@MODULE_DIR@/.venv/bin/laser-opcua-server
+# SIGINT lets the server stop the job and close the serial ports.
+KillSignal=SIGINT
+TimeoutStopSec=15
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

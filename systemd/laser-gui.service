@@ -1,0 +1,23 @@
+# Template: install with the commands in the module README ("Autostart"),
+# which replace @USER@, @HOME@ and @MODULE_DIR@.
+[Unit]
+Description=Digital Factory Laser Engraving Module operator GUI
+After=graphical.target laser-opcua-server.service
+Wants=laser-opcua-server.service
+
+[Service]
+Type=exec
+User=@USER@
+WorkingDirectory=@MODULE_DIR@
+EnvironmentFile=-@MODULE_DIR@/.env
+Environment=PYTHONUNBUFFERED=1
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=@HOME@/.Xauthority
+# Give the desktop session and the OPC UA server time to come up.
+ExecStartPre=/bin/sleep 5
+ExecStart=@MODULE_DIR@/.venv/bin/laser-gui --endpoint opc.tcp://localhost:4840/laser/
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target
