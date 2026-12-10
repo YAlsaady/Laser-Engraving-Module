@@ -24,8 +24,10 @@ from .grbl import GrblController
 from .preview import GCodePreview
 
 
-HEIGHT_UP = 230
-HEIGHT_DOWN = 255
+HEIGHT_UP = 210
+HEIGHT_DOWN = 230
+PUSH_IN = 50
+PUSH_OUT = 215
 
 
 @dataclass(frozen=True)
@@ -508,14 +510,16 @@ class LaserController:
     def _push_card_in_sequence(self) -> None:
         self._send_grbl("M5 S0")
         self._set_height(HEIGHT_UP)
-        self._set_push(0)
-        self._send_grbl("$J=G90X100Y385F10000")
+        self._set_push(PUSH_IN)
+        self._jog_to(x=101.2, y=75)  # Front left entrance
+        self._jog_to(x=101.2, y=374)  # Grab the card from the back
         self._pause(3)
-        self._set_push(270)
+        self._set_push(PUSH_OUT)
         self._pause(1)
         self._set_height(HEIGHT_DOWN)
         self._pause(2)
-        self._send_grbl("$J=G90X100Y169F10000")
+        self._jog_to(x=101.2, y=135)  # Move the card to the engraving position
+        self._jog_to(x=101.2, y=170)  # Go back a bit for clearance
         self._pause(3)
         self._set_height(HEIGHT_UP)
         self._pause(2)
@@ -526,27 +530,30 @@ class LaserController:
     def _push_card_out_sequence(self) -> None:
         self._send_grbl("M5 S0")
         self._set_height(HEIGHT_UP)
-        self._send_grbl("$J=G90X50Y142F10000")
+        self._jog_to(x=20, y=129.7)  # Left side entrance
         self._pause(2)
-        self._set_height(HEIGHT_DOWN + 1)
+        self._set_height(HEIGHT_DOWN)
         self._pause(2)
-        self._send_grbl("$J=G90X157Y142F10000")
+        self._jog_to(x=223, y=129.7)  # Move the card to the right side for extraction
         self._pause(2)
         self._set_height(HEIGHT_UP)
         self._pause(1)
-        self._send_grbl("$J=G90X201Y104F10000")
+        self._jog_to(x=274.5, y=75)  # Right side entrance
         self._pause(1)
-        self._set_height(HEIGHT_DOWN + 1)
+        self._set_height(HEIGHT_DOWN)
         self._pause(2)
-        self._send_grbl("$J=G90X201Y384F10000")
+        self._jog_to(x=274.5, y=383)  # Move the card to the back for extraction
         self._pause(3)
         self._set_height(HEIGHT_UP)
-        self._send_grbl("$J=G90X201Y350F10000")
+        self._jog_to(x=274.5, y=350)  # Go back a bit for clearance
         with self._state_lock:
             self._card_ready_for_engraving = False
             self._card_ready_for_removal = False
             self._current_job_name = ""
             self._current_job_source = ""
+
+    def _jog_to(self, x: float, y: float, feed: float = 10000) -> None:
+        self._send_grbl(f"$J=G90X{x:g}Y{y:g}F{feed:g}")
 
     def _move(self, x: float, y: float, feed: float, *, relative: bool) -> bool:
         if not self._require_connections():
