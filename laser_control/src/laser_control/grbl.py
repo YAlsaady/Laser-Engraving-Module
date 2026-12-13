@@ -23,7 +23,7 @@ class GrblController:
     def __init__(
         self,
         *,
-        port: str = "/dev/ttyUSB2",
+        port: str = "/dev/ttyUSB0",
         baudrate: int = 115200,
         read_timeout: float = 0.2,
         command_timeout: float = 5.0,

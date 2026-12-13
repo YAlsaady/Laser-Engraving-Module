@@ -56,7 +56,7 @@ class LaserController:
     def __init__(
         self,
         *,
-        grbl_port: str = "/dev/ttyUSB2",
+        grbl_port: str = "/dev/ttyUSB0",
         auxiliary_port: str = "/dev/ttyUSB1",
         baudrate: int = 115200,
         gcode_dir: str | Path | None = None,

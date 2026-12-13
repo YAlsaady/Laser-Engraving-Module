@@ -72,7 +72,7 @@ of this module; it belongs to the Order Execution System.
 
 | Component | Connection | Default port |
 | --- | --- | --- |
-| GRBL-compatible laser motion controller | USB serial, 115200 baud | `/dev/ttyUSB2` |
+| GRBL-compatible laser motion controller | USB serial, 115200 baud | `/dev/ttyUSB0` |
 | ESP32 auxiliary controller ([firmware](firmware/laser_aux_controller/)) | USB serial, 115200 baud | `/dev/ttyUSB1` |
 
 USB device numbers can change between boots. On the deployed system, set
@@ -107,7 +107,7 @@ The server reads its configuration from environment variables:
 | `LASER_OPCUA_NAMESPACE` | `LaserEngravingModule` | Namespace URI |
 | `LASER_OPCUA_SERVER_NAME` | `Digital Factory Laser Engraving Module` | Server name |
 | `LASER_UPDATE_INTERVAL_S` | `0.25` | Interval for publishing the machine state |
-| `LASER_GRBL_PORT` | `/dev/ttyUSB2` | Serial port of the GRBL controller |
+| `LASER_GRBL_PORT` | `/dev/ttyUSB0` | Serial port of the GRBL controller |
 | `LASER_AUX_PORT` | `/dev/ttyUSB1` | Serial port of the ESP32 |
 | `LASER_SERIAL_BAUDRATE` | `115200` | Baud rate of both serial ports |
 | `LASER_GCODE_DIR` | `gcode/shared` | Directory for `RunFile`, `GetGcode`, `ListOfFiles` |

@@ -53,7 +53,7 @@ class ServerConfig:
                 "Digital Factory Laser Engraving Module",
             ),
             update_interval_s=float(os.getenv("LASER_UPDATE_INTERVAL_S", "0.25")),
-            grbl_port=os.getenv("LASER_GRBL_PORT", "/dev/ttyUSB2"),
+            grbl_port=os.getenv("LASER_GRBL_PORT", "/dev/ttyUSB0"),
             auxiliary_port=os.getenv("LASER_AUX_PORT", "/dev/ttyUSB1"),
             baudrate=int(os.getenv("LASER_SERIAL_BAUDRATE", "115200")),
             gcode_dir=Path(
