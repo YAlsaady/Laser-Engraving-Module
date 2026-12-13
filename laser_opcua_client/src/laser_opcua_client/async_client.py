@@ -109,7 +109,7 @@ class LaserOpcUaClient:
         return bool(
             await self._call(
                 "Move",
-                "MoveRelativ",
+                "MoveRelative",
                 ua.Variant(float(x), ua.VariantType.Double),
                 ua.Variant(float(y), ua.VariantType.Double),
             )
@@ -119,7 +119,7 @@ class LaserOpcUaClient:
         return bool(
             await self._call(
                 "Move",
-                "MoveAbsolus",
+                "MoveAbsolute",
                 ua.Variant(float(x), ua.VariantType.Double),
                 ua.Variant(float(y), ua.VariantType.Double),
                 ua.Variant(float(feed), ua.VariantType.Double),
@@ -127,7 +127,7 @@ class LaserOpcUaClient:
         )
 
     async def move_actuator_height(self, angle: int) -> bool:
-        return bool(await self._call_integer("Move", "MoveActuatorHight", angle))
+        return bool(await self._call_integer("Move", "MoveActuatorHeight", angle))
 
     async def move_actuator_push(self, angle: int) -> bool:
         return bool(await self._call_integer("Move", "MoveActuatorPush", angle))

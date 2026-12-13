@@ -241,7 +241,7 @@ class LaserGUI(ttk.Frame):
         self.reference_var = tk.BooleanVar(value=False)
         self.pointer_var = tk.BooleanVar(value=False)
         self.fan_var = tk.BooleanVar(value=False)
-        self.actuator_hight_var = tk.IntVar(value=135)
+        self.actuator_height_var = tk.IntVar(value=135)
         self.actuator_push_var = tk.IntVar(value=135)
 
         self.connect_button = ttk.Button(
@@ -298,26 +298,26 @@ class LaserGUI(ttk.Frame):
         )
         self.actuator_label.grid(row=8, column=0, padx=(5,0), pady=10, sticky="nsew", columnspan=2)
 
-        self.actuator_hight_label = ttk.Label(
+        self.actuator_height_label = ttk.Label(
             self.control_frame,
-            text="Hight",
+            text="Height",
             font=("-size", self.fontsize),
             width=1,
         )
-        self.actuator_hight_label.grid(row=9, column=0, padx=(5,0), pady=10, sticky="nsew", columnspan=1)
+        self.actuator_height_label.grid(row=9, column=0, padx=(5,0), pady=10, sticky="nsew", columnspan=1)
 
-        self.actuator_hight = ttk.Scale(
+        self.actuator_height = ttk.Scale(
             self.control_frame,
             from_=0,
             to=270,
             length=250,
-            variable=self.actuator_hight_var,
+            variable=self.actuator_height_var,
             command=lambda _: (
-                self.actuator_hight_var.set(self.actuator_hight.get()),
-                self.laser.move_actuator_hight(int(self.actuator_hight_var.get())),
+                self.actuator_height_var.set(self.actuator_height.get()),
+                self.laser.move_actuator_height(int(self.actuator_height_var.get())),
             ),
         )
-        self.actuator_hight.grid(row=9, column=1, padx=(0,5), pady=10, sticky="nsew", columnspan=1)
+        self.actuator_height.grid(row=9, column=1, padx=(0,5), pady=10, sticky="nsew", columnspan=1)
 
         self.actuator_push_label = ttk.Label(
             self.control_frame,
@@ -367,7 +367,7 @@ class LaserGUI(ttk.Frame):
             self.move_frame,
             text="↖",
             width=button_width,
-            command=lambda: self.laser.move_relativ(
+            command=lambda: self.laser.move_relative(
                 xval=-1 * self.step_var.get(), yval=self.step_var.get()
             ),
         )
@@ -377,7 +377,7 @@ class LaserGUI(ttk.Frame):
             self.move_frame,
             text="⬅",
             width=button_width,
-            command=lambda: self.laser.move_relativ(xval=-1 * self.step_var.get()),
+            command=lambda: self.laser.move_relative(xval=-1 * self.step_var.get()),
         )
         self.l.grid(row=1, column=0, padx=25, pady=5)
 
@@ -385,7 +385,7 @@ class LaserGUI(ttk.Frame):
             self.move_frame,
             text="↙",
             width=button_width,
-            command=lambda: self.laser.move_relativ(
+            command=lambda: self.laser.move_relative(
                 xval=-1 * self.step_var.get(), yval=-1 * self.step_var.get()
             ),
         )
@@ -397,7 +397,7 @@ class LaserGUI(ttk.Frame):
             self.move_frame,
             text="↗",
             width=button_width,
-            command=lambda: self.laser.move_relativ(
+            command=lambda: self.laser.move_relative(
                 xval=1 * self.step_var.get(), yval=1 * self.step_var.get()
             ),
         )
@@ -407,7 +407,7 @@ class LaserGUI(ttk.Frame):
             self.move_frame,
             text="➡",
             width=button_width,
-            command=lambda: self.laser.move_relativ(xval=1 * self.step_var.get()),
+            command=lambda: self.laser.move_relative(xval=1 * self.step_var.get()),
         )
         self.r.grid(row=1, column=2, padx=25, pady=5)
 
@@ -415,7 +415,7 @@ class LaserGUI(ttk.Frame):
             self.move_frame,
             text="↘",
             width=button_width,
-            command=lambda: self.laser.move_relativ(
+            command=lambda: self.laser.move_relative(
                 xval=1 * self.step_var.get(), yval=-1 * self.step_var.get()
             ),
         )
@@ -426,7 +426,7 @@ class LaserGUI(ttk.Frame):
             self.move_frame,
             text="⬆",
             width=button_width,
-            command=lambda: self.laser.move_relativ(yval=1 * self.step_var.get()),
+            command=lambda: self.laser.move_relative(yval=1 * self.step_var.get()),
         )
         self.u.grid(row=0, column=1, padx=0, pady=25)
 
@@ -445,7 +445,7 @@ class LaserGUI(ttk.Frame):
             self.move_frame,
             text="⬇",
             width=button_width,
-            command=lambda: self.laser.move_relativ(yval=-1 * self.step_var.get()),
+            command=lambda: self.laser.move_relative(yval=-1 * self.step_var.get()),
         )
         self.d.grid(row=2, column=1, padx=0, pady=25)
 

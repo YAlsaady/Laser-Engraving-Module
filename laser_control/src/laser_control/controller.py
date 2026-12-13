@@ -359,11 +359,6 @@ class LaserController:
             self._record_error(exc)
             return False
 
-    def move_actuator_hight(self, angle: int) -> bool:
-        """Alias matching the published OPC UA method name ``MoveActuatorHight``."""
-
-        return self.move_actuator_height(angle)
-
     def move_actuator_push(self, angle: int) -> bool:
         if not self._require_idle():
             return False
@@ -381,16 +376,6 @@ class LaserController:
 
     def move_absolute(self, x: float = 0, y: float = 0, feed: float = 5000) -> bool:
         return self._move(x, y, feed, relative=False)
-
-    def move_relativ(self, x: float = 0, y: float = 0) -> bool:
-        """Alias matching the published OPC UA method name ``MoveRelativ``."""
-
-        return self.move_relative(x, y)
-
-    def move_absolut(self, x: float = 0, y: float = 0, feed: float = 5000) -> bool:
-        """Alias matching the published OPC UA method name ``MoveAbsolus``."""
-
-        return self.move_absolute(x, y, feed)
 
     def set_card_offset(self, x: float, y: float) -> bool:
         try:

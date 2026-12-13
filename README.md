@@ -197,10 +197,7 @@ assuming namespace index 2. All NodeIds are strings, for example
 | `Status` | `IsConnected`, `IsMcuConnected`, `IsBusy`, `IsFanOn`, `HasError`, `ErrorMessage`, `Progress`, `CountFinishedCard`, `CardReadyForEngraving`, `CardReadyForRemoval`, `LastJobDurationS`, `MachineOnDurationS`, `TotalEngravingDurationS` | — |
 | `Gcode` | `ListOfFiles`, `CurrentJobName`, `CurrentJobSource` | `RunFile`, `GetGcode`, `RunCode`, `GenerateGcode`, `GetGeneratedGcode`, `RunGeneratedGcode` |
 | `Control` | — | `Connect`, `Reference`, `Reset`, `Stop`, `SendCommand`, `SetCardOffset`, `Pointer`, `FanControl` |
-| `Move` | — | `MoveActuatorHight`, `MoveActuatorPush`, `MoveRelativ`, `MoveAbsolus`, `PushCardIn`, `PushCardOut` |
-
-`MoveActuatorHight`, `MoveRelativ`, and `MoveAbsolus` are misspelled, but
-they are published NodeIds referenced by the AAS model. Do not rename them.
+| `Move` | — | `MoveActuatorHeight`, `MoveActuatorPush`, `MoveRelative`, `MoveAbsolute`, `PushCardIn`, `PushCardOut` |
 
 Long-running methods return `True` once the command is accepted and then run
 in a background worker. Track their completion through `IsBusy` and

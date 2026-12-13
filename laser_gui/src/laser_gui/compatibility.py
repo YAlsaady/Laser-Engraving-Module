@@ -79,7 +79,7 @@ class Laser:
     def reference(self) -> bool:
         return self._client_call("reference", default=False)
 
-    def move_actuator_hight(self, angle: int = 0) -> bool:
+    def move_actuator_height(self, angle: int = 0) -> bool:
         return self._client_call(
             "move_actuator_height",
             int(angle),
@@ -93,7 +93,7 @@ class Laser:
             default=False,
         )
 
-    def move_relativ(self, xval: float = 0, yval: float = 0) -> bool:
+    def move_relative(self, xval: float = 0, yval: float = 0) -> bool:
         return self._client_call(
             "move_relative",
             float(xval),
@@ -101,7 +101,7 @@ class Laser:
             default=False,
         )
 
-    def move_absolut(
+    def move_absolute(
         self,
         xval: float = 0,
         yval: float = 0,

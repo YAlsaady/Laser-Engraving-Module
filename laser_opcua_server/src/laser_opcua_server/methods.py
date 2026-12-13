@@ -327,7 +327,7 @@ async def register_methods(
     await _add_method(
         nodes.groups.move,
         namespace_index,
-        "MoveActuatorHight",
+        "MoveActuatorHeight",
         move_actuator_height,
         [_argument("Angle", ua.ObjectIds.Int64, "Height actuator angle from 0 to 270 degrees.")],
         boolean_output,
@@ -345,7 +345,7 @@ async def register_methods(
     await _add_method(
         nodes.groups.move,
         namespace_index,
-        "MoveRelativ",
+        "MoveRelative",
         move_relative,
         [
             _argument("X", ua.ObjectIds.Double, "Relative X movement."),
@@ -357,7 +357,7 @@ async def register_methods(
     await _add_method(
         nodes.groups.move,
         namespace_index,
-        "MoveAbsolus",
+        "MoveAbsolute",
         move_absolute,
         [
             _argument("X", ua.ObjectIds.Double, "Absolute X target."),
