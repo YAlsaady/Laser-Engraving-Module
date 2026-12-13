@@ -65,6 +65,7 @@ of this module; it belongs to the Order Execution System.
 | [`firmware/laser_aux_controller/`](firmware/laser_aux_controller/) | ESP32 Arduino firmware |
 | [`gcode/generation/`](gcode/generation/) | Card templates (`Templates/`) and character G-code (`Letters/`) |
 | [`gcode/shared/`](gcode/shared/) | Job directory read by `RunFile` / `ListOfFiles` |
+| [`aas/`](aas/) | Asset Administration Shell of the module (AASX and JSON) |
 | [`systemd/`](systemd/) | systemd units for the server and the GUI |
 
 ## Hardware
@@ -208,10 +209,26 @@ in a background worker. Track their completion through `IsBusy` and
 
 ## AAS integration
 
-The NodeIds above are mapped in the module's AAS `OperationalInterface`
-Submodel, which the AAS–OPC UA bridge reads from the BaSyx AAS repository.
-Adding, removing or renaming a Variable or Method therefore also requires an
-update of that Submodel.
+[`aas/`](aas/) contains the module's Asset Administration Shell (AAS):
+
+| File | Contents |
+| --- | --- |
+| [`AAS_LaserEngravingModule.aasx`](aas/AAS_LaserEngravingModule.aasx) | AASX package for the AASX Package Explorer and Eclipse BaSyx |
+| [`AAS_LaserEngravingModule.json`](aas/AAS_LaserEngravingModule.json) | The package's AAS environment as JSON, for reading and review |
+
+The shell `https://digfab.hs-emden-leer.de/digitalfactory/aas/lasermodule`
+has the Submodels Nameplate, SoftwareNameplate, TechnicalData,
+HandoverDocumentation, HierarchicalStructures, Gallery, UAServerDataSheet and
+OperationalInterface. The `OperationalInterface` Submodel maps every Variable
+and Method above through the qualifiers `NODE_OPCUA` and `NODE_OPCUA_OBJECT`;
+the AAS–OPC UA bridge reads it, and the OPC UA endpoint from the
+UAServerDataSheet's `EndpointUri`, from the BaSyx AAS repository. Adding,
+removing or renaming a Variable or Method therefore also requires an update
+of that Submodel.
+
+Both files must describe the same environment. The bridge does not read them:
+the model takes effect only after it has been uploaded to BaSyx. Values marked
+`To be verified` in the model have not been checked on the installation.
 
 ## Safety
 
